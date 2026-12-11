@@ -1,0 +1,13 @@
+import { useState } from 'react'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { Eye, EyeOff, ArrowRight, MessageCircle } from 'lucide-react'
+import { useAuth } from '../context/AuthContext'
+import { apiError } from '../api/client'
+import Brand from '../components/Brand'
+export default function Login() {
+  const { user, signIn } = useAuth(), navigate = useNavigate()
+  const [username,setUsername]=useState(''),[password,setPassword]=useState(''),[visible,setVisible]=useState(false),[error,setError]=useState(''),[busy,setBusy]=useState(false)
+  if(user) return <Navigate to="/" replace/>
+  async function submit(e){e.preventDefault();setError('');setBusy(true);try{await signIn(username.trim(),password);navigate('/')}catch(err){setError(err.response?.status===401?'That username and password don’t match.':apiError(err))}finally{setBusy(false)}}
+  return <main className="auth-shell"><section className="auth-card"><div className="auth-top"><Brand/><span className="auth-note">A quieter kind of connection</span></div><div className="auth-content"><div className="auth-icon"><MessageCircle size={22}/></div><p className="eyebrow">WELCOME BACK</p><h1>Good to see you.</h1><p className="muted">Sign in to pick up where the conversation left off.</p><form onSubmit={submit} className="auth-form"><label>Username<input autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} placeholder="your_username" required maxLength="24"/></label><label>Password<div className="password-wrap"><input type={visible?'text':'password'} autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Your password" required/><button type="button" className="input-action" aria-label={visible?'Hide password':'Show password'} onClick={()=>setVisible(!visible)}>{visible?<EyeOff size={17}/>:<Eye size={17}/>}</button></div></label>{error&&<div role="alert" className="form-error">{error}</div>}<button className="primary-btn" disabled={busy}>{busy?<><span className="spinner small"/>Signing in…</>:<>Sign in <ArrowRight size={17}/></>}</button></form><p className="auth-switch">New to Echoo? <Link to="/register">Create an account</Link></p></div><div className="auth-footer">Private conversations, made simple <span>✳</span></div></section><aside className="auth-art"><div className="art-orb orb-a"/><div className="art-orb orb-b"/><div className="art-copy"><span className="eyebrow">LESS NOISE. MORE MEANING.</span><h2>Say it like<br/>you mean it.</h2><p>Small moments deserve a space of their own.</p><div className="art-caption"><span className="live-dot"/> Your people, always within reach</div></div><span className="art-index">01 — 03</span></aside></main>
+}

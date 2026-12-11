@@ -1,0 +1,29 @@
+# Maven build output
+backend/target/
+
+# Frontend generated output and dependencies
+frontend/node_modules/
+frontend/dist/
+
+# Local credentials and environment files
+backend/src/main/resources/application-local.properties
+**/.env
+**/.env.*
+!**/.env.example
+
+# IDE and editor metadata
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Root Maven build output
+/target/
